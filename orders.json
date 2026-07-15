@@ -1,0 +1,94 @@
+[
+  {
+    "order_id": "ORD-MUM-4921",
+    "customer": {
+      "name": "Rohan Sharma",
+      "email": "rohan.sharma@example.in",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "postal_code": "400001"
+    },
+    "items": [
+      {
+        "name": "UltraBook Laptop 14\"",
+        "quantity": 1,
+        "price_inr": 52999
+      },
+      {
+        "name": "Wireless Ergonomic Mouse",
+        "quantity": 1,
+        "price_inr": 2000
+      }
+    ],
+    "pricing": {
+      "subtotal": 54999,
+      "tax": 9900,
+      "shipping": 0,
+      "total": 64899
+    },
+    "payment": {
+      "method": "UPI_GPay",
+      "status": "paid",
+      "transaction_id": "TXN9876543210MUM"
+    },
+    "timestamp": "2026-07-15T10:00:00Z"
+  },
+  {
+    "order_id": "ORD-BLR-8830",
+    "customer": {
+      "name": "Priya Nair",
+      "email": "priya.nair@example.in",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560001"
+    },
+    "items": [
+      {
+        "name": "Noise-Cancelling Wireless Headphones",
+        "quantity": 1,
+        "price_inr": 12499
+      }
+    ],
+    "pricing": {
+      "subtotal": 12499,
+      "tax": 2250,
+      "shipping": 150,
+      "total": 14899
+    },
+    "payment": {
+      "method": "CreditCard_HDFC",
+      "status": "pending",
+      "transaction_id": "TXN8830129481BLR"
+    },
+    "timestamp": "2026-07-15T10:05:00Z"
+  },
+  {
+    "order_id": "ORD-PAT-1044",
+    "customer": {
+      "name": "Amit Kumar",
+      "email": "amit.kumar@example.in",
+      "city": "Patna",
+      "state": "Bihar",
+      "postal_code": "800001"
+    },
+    "items": [
+      {
+        "name": "Ergonomic Office Chair",
+        "quantity": 1,
+        "price_inr": 8500
+      }
+    ],
+    "pricing": {
+      "subtotal": 8500,
+      "tax": 1530,
+      "shipping": 450,
+      "total": 10480
+    },
+    "payment": {
+      "method": "NetBanking_SBI",
+      "status": "failed",
+      "transaction_id": "TXN1044958103PAT"
+    },
+    "timestamp": "2026-07-15T10:10:00Z"
+  }
+]

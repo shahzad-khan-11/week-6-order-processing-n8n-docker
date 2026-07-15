@@ -1,0 +1,216 @@
+{
+  "id": "1",
+  "name": "Real-Time Order Processing Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "orders",
+        "responseMode": "responseNode",
+        "responseData": "allIncomingItems",
+        "options": {}
+      },
+      "id": "7b0d7718-4a56-4c4f-9556-78d12836ab88",
+      "name": "webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.payment.status }}",
+              "value2": "paid"
+            }
+          ]
+        }
+      },
+      "id": "e0a13d78-b188-4663-93d3-7d921b7c1110",
+      "name": "Check Payment Status",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            },
+            {
+              "name": "message",
+              "value": "=Order processed successfully for customer {{ $json.body.customer.name }} in {{ $json.body.customer.city }}. Dispatching items."
+            },
+            {
+              "name": "order_id",
+              "value": "={{ $json.body.order_id }}"
+            },
+            {
+              "name": "amount",
+              "value": "={{ $json.body.pricing.total }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3be93c9d-d602-4ec0-a4ea-bf5c8c5c7d0d",
+      "name": "Prepare Success Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        560,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "failed"
+            },
+            {
+              "name": "message",
+              "value": "=ALERT: Payment failure detected for order {{ $json.body.order_id }} (Customer: {{ $json.body.customer.name }} in {{ $json.body.customer.city }}). Reason: Status is '{{ $json.body.payment.status }}'."
+            },
+            {
+              "name": "order_id",
+              "value": "={{ $json.body.order_id }}"
+            },
+            {
+              "name": "amount",
+              "value": "={{ $json.body.pricing.total }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5cd9b2c8-7de9-4e59-a292-12015fa61bc9",
+      "name": "Prepare Failure Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock-receiver:5000/notify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "ff78d789-53e3-4d64-96fe-498ee3e89c67",
+      "name": "Send Webhook Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [
+        800,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "id": "a90df1f3-d08b-49d7-850f-62bcf9286abf",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1020,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Payment Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Payment Status": {
+      "main": [
+        [
+          {
+            "node": "Prepare Success Notification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Failure Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Success Notification": {
+      "main": [
+        [
+          {
+            "node": "Send Webhook Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Failure Notification": {
+      "main": [
+        [
+          {
+            "node": "Send Webhook Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Webhook Notification": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true,
+    "errorWorkflowType": "none"
+  },
+  "meta": {
+    "templateId": "order_processing_flow"
+  },
+  "active": true
+}
