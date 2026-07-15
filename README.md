@@ -40,12 +40,13 @@ graph TD
     F -.->|Async Notify| H[Mock Notification Receiver Port 5000]
 ```
 
-1. **Webhook Ingestion**: Real-time order data (JSON payload) is received on `/webhook/1/webhook/orders`.
-2. **Validation Router (If Node)**: Orders are processed dynamically. If the status is `paid`, they follow the success path. If `pending` or `failed`, they route to the alert path.
-3. **Payload Sanitization (Set Nodes)**: Extracts relevant order details (`order_id`, `amount`, `customer name`, `city`) and formats clean, human-readable notifications.
-4. **Outbound Notification (HTTP Request)**: Sends the processed logs/notifications to an external webhook receiver (simulating Slack, Discord, or custom microservices).
-5. **Synchronous Acknowledgement**: Returns the validation response status back to the client immediately.
+### Workflow Overview
 
+1. **Webhook Ingestion:** Receives real-time order data (JSON payload) through the n8n Webhook node.
+2. **Payment Validation:** Checks whether the payment status is **Paid**, **Pending**, or **Failed**.
+3. **Notification Preparation:** Creates a success or failure notification based on the payment status.
+4. **Webhook Notification:** Sends the processed notification to an external webhook (mock notification receiver).
+5. **Client Response:** Returns an acknowledgement response to the client after processing.
 ---
 
 ## 🇮🇳 Indian Order Test Scenarios
@@ -140,6 +141,18 @@ QUEUE_BULL_REDIS_PORT: 6379
 
 ---
 
-## 🤝 Acknowledgements
+## 👨‍💻 Author
 
-This project was developed and organized with the assistance of Google Antigravity (Gemini CLI) for workflow automation, project organization, documentation improvements, and GitHub repository management.
+### Shahzad Khan
+
+BCA Student | AI Automation Engineer | Full Stack Developer
+
+Passionate about building scalable automation workflows, AI-powered applications, and cloud-ready solutions using modern technologies such as n8n, Docker, Python, and REST APIs.
+
+**Connect with me**
+
+- GitHub: https://github.com/shahzad-khan-11
+
+---
+
+© 2026 Shahzad Khan. All Rights Reserved.
